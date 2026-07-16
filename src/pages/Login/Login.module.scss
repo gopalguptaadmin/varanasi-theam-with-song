@@ -1,0 +1,490 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  @include flex-center;
+  overflow: hidden;
+  background: $dark;
+}
+
+// =============================================================
+// BACKGROUND
+// =============================================================
+.bg {
+  position: absolute;
+  inset: 0;
+}
+
+.bgGlow1 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 0, 28, 0.3) 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.bgGlow2 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 18, 72, 0.25) 0%, transparent 70%);
+  bottom: -150px;
+  right: -150px;
+  animation: floatSlow 10s ease-in-out infinite reverse;
+}
+
+.bgGlow3 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(123, 0, 28, 0.05) 0%, transparent 50%);
+  
+  // Banarasi silk texture simulation
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(212, 175, 55, 0.015) 30px,
+      rgba(212, 175, 55, 0.015) 32px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(212, 175, 55, 0.015) 30px,
+      rgba(212, 175, 55, 0.015) 32px
+    );
+  }
+}
+
+// =============================================================
+// FLOATING ELEMENTS
+// =============================================================
+.floatingElements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floatEl {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: $gold;
+  box-shadow: 0 0 8px $gold;
+  opacity: 0;
+  
+  animation: firefly calc(8s + var(--i) * 1.5s) calc(var(--i) * 0.7s) ease-in-out infinite;
+  
+  $positions: (10%, 20%), (20%, 80%), (30%, 40%), (40%, 90%), (50%, 10%),
+              (60%, 60%), (70%, 30%), (80%, 75%), (90%, 15%), (15%, 55%),
+              (45%, 70%), (75%, 45%);
+  
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      top: #{10 + ($i * 7)}%;
+      left: #{5 + ($i * 8)}%;
+      --fx: #{(-20 + $i * 5)}px;
+      --fy: #{(-30 + $i * 3)}px;
+    }
+  }
+}
+
+// =============================================================
+// FIREWORKS CANVAS
+// =============================================================
+.fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+}
+
+// =============================================================
+// MAIN CONTAINER
+// =============================================================
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-16;
+  max-width: 1100px;
+  width: 100%;
+  padding: $spacing-8;
+  position: relative;
+  z-index: 2;
+
+  @include laptop {
+    grid-template-columns: 1fr;
+    gap: $spacing-8;
+    max-width: 500px;
+  }
+}
+
+// =============================================================
+// BRANDING
+// =============================================================
+.branding {
+  @include flex-column-center;
+  gap: $spacing-8;
+  text-align: center;
+
+  @include laptop {
+    display: none;
+  }
+}
+
+.mandala {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  @include flex-center;
+}
+
+.mandalaRing1,
+.mandalaRing2,
+.mandalaRing3 {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.mandalaRing1 {
+  width: 160px;
+  height: 160px;
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  animation: rotateSlow 15s linear infinite;
+}
+
+.mandalaRing2 {
+  width: 110px;
+  height: 110px;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  animation: rotateSlowReverse 10s linear infinite;
+}
+
+.mandalaRing3 {
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  animation: rotateSlow 6s linear infinite;
+}
+
+.omText {
+  font-family: serif;
+  font-size: 2.5rem;
+  color: $gold;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.7), 0 0 40px rgba(212, 175, 55, 0.3);
+  position: relative;
+  z-index: 1;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.brandingText {
+  @include flex-column-center;
+  gap: $spacing-3;
+}
+
+.eyebrow {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.3em;
+}
+
+.names {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-5xl;
+  color: $cream;
+  font-weight: 900;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.heart {
+  color: $primary;
+  font-size: $font-3xl;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(123, 0, 28, 0.8));
+}
+
+.tagline {
+  font-family: $font-serif;
+  font-size: $font-2xl;
+  font-style: italic;
+  @include gold-text;
+}
+
+.subTagline {
+  @include font-serif($font-base);
+  color: $text-muted;
+  max-width: 350px;
+}
+
+.details {
+  @include flex-column;
+  gap: $spacing-2;
+  margin-top: $spacing-4;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  color: $text-muted;
+  letter-spacing: 0.08em;
+}
+
+.detailIcon {
+  font-size: $font-base;
+}
+
+// =============================================================
+// FORM
+// =============================================================
+.formWrapper {
+  @include flex-center;
+}
+
+.formCard {
+  @include glass(0.6);
+  border-radius: $radius-2xl;
+  padding: $spacing-12 $spacing-8;
+  width: 100%;
+  max-width: 420px;
+  border-color: $border-gold-bright;
+  box-shadow: $shadow-dark, $shadow-gold;
+  position: relative;
+  overflow: hidden;
+
+  // Shimmer overlay
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $gold, transparent);
+    animation: shineSweep 3s ease-in-out infinite;
+  }
+
+  @include mobile {
+    padding: $spacing-8 $spacing-6;
+  }
+}
+
+.formHeader {
+  @include flex-column-center;
+  gap: $spacing-3;
+  margin-bottom: $spacing-8;
+  text-align: center;
+}
+
+.diyaIcon {
+  font-size: $font-4xl;
+  animation: flame 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 150, 0, 0.5));
+}
+
+.formTitle {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-2xl;
+  @include gold-text;
+}
+
+.formSubtitle {
+  @include font-serif($font-base);
+  color: $text-muted;
+  text-align: center;
+}
+
+.form {
+  @include flex-column;
+  gap: $spacing-4;
+}
+
+.inputGroup {
+  @include flex-column;
+  gap: $spacing-2;
+}
+
+.label {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.8;
+  letter-spacing: 0.15em;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: $spacing-4;
+  color: $gold;
+  opacity: 0.6;
+  font-size: $font-sm;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-4 $spacing-4 $spacing-4 $spacing-12;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-gold;
+  border-radius: $radius-lg;
+  color: $cream;
+  font-family: $font-sans;
+  font-size: $font-sm;
+  transition: all $transition-base;
+  outline: none;
+
+  &::placeholder {
+    color: $text-muted;
+    opacity: 0.5;
+  }
+
+  &:focus {
+    border-color: $gold;
+    background: rgba(212, 175, 55, 0.05);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  }
+}
+
+.eyeBtn {
+  position: absolute;
+  right: $spacing-4;
+  color: $gold;
+  opacity: 0.5;
+  font-size: $font-sm;
+  cursor: none;
+  padding: $spacing-1;
+  transition: opacity $transition-fast;
+
+  &:hover { opacity: 1; }
+}
+
+.error {
+  padding: $spacing-3 $spacing-4;
+  background: rgba(123, 0, 28, 0.2);
+  border: 1px solid rgba(123, 0, 28, 0.5);
+  border-radius: $radius-md;
+  font-family: $font-sans;
+  font-size: $font-sm;
+  color: #FF8FAB;
+}
+
+.submitBtn {
+  margin-top: $spacing-2;
+  padding: $spacing-4 $spacing-8;
+  background: linear-gradient(135deg, $gold-dark 0%, $gold 50%, $gold-light 100%);
+  border: none;
+  border-radius: $radius-full;
+  color: $dark;
+  font-family: $font-cinzel;
+  font-size: $font-base;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: none;
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, $gold-light, $gold-shimmer);
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-gold-strong;
+    &::before { opacity: 1; }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  &.loading {
+    pointer-events: none;
+  }
+}
+
+.loadingDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $dark;
+    animation: loadingBounce 0.6s ease-in-out infinite alternate;
+
+    &:nth-child(2) { animation-delay: 0.15s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+  }
+}
+
+@keyframes loadingBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.hint {
+  margin-top: $spacing-6;
+  text-align: center;
+  font-family: $font-sans;
+  font-size: $font-xs;
+  color: $text-muted;
+  opacity: 0.5;
+
+  code {
+    color: $gold;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+    font-family: monospace;
+  }
+}

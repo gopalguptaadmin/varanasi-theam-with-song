@@ -1,0 +1,337 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 55vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 40% 30%, rgba(75, 18, 72, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+  @include tablet { padding: 0 $spacing-6; }
+  @include mobile { padding: 0 $spacing-4; }
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: $spacing-10;
+}
+
+.eyebrow2 {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: $spacing-2;
+}
+
+.sectionTitle {
+  @include font-display($font-4xl);
+  color: $cream;
+  @include mobile { font-size: $font-2xl; }
+}
+
+.featuredSection {
+  padding: $spacing-16 $spacing-8 $spacing-8;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: $spacing-8;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.allSection {
+  padding: $spacing-8 $spacing-8 $spacing-16;
+}
+
+.filters {
+  display: flex;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: $spacing-8;
+}
+
+.filter {
+  padding: $spacing-2 $spacing-5;
+  border-radius: $radius-full;
+  border: 1px solid $border-gold;
+  background: transparent;
+  color: $text-muted;
+  font-family: $font-cinzel;
+  font-size: $font-xs;
+  letter-spacing: 0.1em;
+  cursor: none;
+  transition: all $transition-base;
+
+  &:hover { color: $gold; border-color: $gold; }
+  &.active {
+    background: linear-gradient(135deg, $gold-dark, $gold);
+    border-color: $gold;
+    color: $dark;
+    font-weight: 700;
+  }
+}
+
+.videosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-6;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =============================================================
+// VIDEO CARD
+// =============================================================
+.card {
+  @include glass(0.3);
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  border-color: $border-gold;
+  transition: all $transition-slow;
+  cursor: none;
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold;
+  }
+
+  &.featured {
+    border-color: $gold;
+    box-shadow: $shadow-gold;
+  }
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  cursor: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-very-slow;
+  }
+
+  .card:hover & img {
+    transform: scale(1.05);
+  }
+}
+
+.thumbOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.4);
+  transition: background $transition-base;
+
+  .card:hover & {
+    background: rgba(20, 14, 10, 0.6);
+  }
+}
+
+.playBtn {
+  position: absolute;
+  inset: 0;
+  @include flex-center;
+}
+
+.playBtnInner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  @include flex-center;
+  background: rgba(212, 175, 55, 0.9);
+  color: $dark;
+  font-size: $font-xl;
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4);
+  transition: all $transition-base;
+  padding-left: 4px; // optical center for play icon
+
+  .card:hover & {
+    background: $gold;
+    box-shadow: $shadow-gold-strong;
+  }
+}
+
+.duration {
+  position: absolute;
+  bottom: $spacing-3;
+  right: $spacing-3;
+  @include font-cinzel($font-xs, 600);
+  color: $cream;
+  background: rgba(20, 14, 10, 0.8);
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  letter-spacing: 0.1em;
+}
+
+.featuredBadge {
+  position: absolute;
+  top: $spacing-3;
+  left: $spacing-3;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  @include font-cinzel($font-xs, 600);
+  color: $dark;
+  background: $gold;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  letter-spacing: 0.1em;
+
+  svg { font-size: 0.6rem; }
+}
+
+.info {
+  padding: $spacing-5;
+  @include flex-column;
+  gap: $spacing-2;
+}
+
+.category {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+}
+
+.videoTitle {
+  @include font-display($font-lg, 600);
+  color: $cream;
+}
+
+.subtitle {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.date {
+  @include font-cinzel($font-xs);
+  color: $text-muted;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+}
+
+// =============================================================
+// MODAL
+// =============================================================
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba(10, 8, 5, 0.95);
+  backdrop-filter: blur(20px);
+  @include flex-center;
+  padding: $spacing-8;
+}
+
+.modalContent {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  @include flex-column;
+  gap: $spacing-4;
+}
+
+.closeBtn {
+  position: absolute;
+  top: -$spacing-12;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  @include flex-center;
+  @include glass(0.7);
+  border: 1px solid $border-gold;
+  color: $gold;
+  font-size: $font-base;
+  cursor: none;
+  transition: all $transition-fast;
+
+  &:hover { background: rgba(212, 175, 55, 0.2); }
+}
+
+.videoFrame {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  border: 1px solid $border-gold;
+  box-shadow: $shadow-gold;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+.modalInfo {
+  text-align: center;
+  @include flex-column-center;
+  gap: $spacing-2;
+
+  h3 {
+    @include font-display($font-xl);
+    color: $cream;
+  }
+
+  p {
+    @include font-serif($font-base);
+    color: $text-muted;
+    font-style: italic;
+  }
+}

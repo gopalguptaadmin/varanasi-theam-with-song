@@ -1,0 +1,297 @@
+@use 'variables' as *;
+
+// =============================================================
+// SCROLLBAR UTILITIES
+// =============================================================
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// =============================================================
+// RESPONSIVE MIXINS
+// =============================================================
+@mixin mobile {
+  @media (max-width: #{$mobile}) { @content; }
+}
+@mixin tablet {
+  @media (max-width: #{$tablet}) { @content; }
+}
+@mixin laptop {
+  @media (max-width: #{$laptop}) { @content; }
+}
+@mixin desktop {
+  @media (max-width: #{$desktop}) { @content; }
+}
+@mixin wide {
+  @media (min-width: #{$wide}) { @content; }
+}
+
+// =============================================================
+// FLEX / GRID UTILITIES
+// =============================================================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// =============================================================
+// TYPOGRAPHY MIXINS
+// =============================================================
+@mixin font-display($size: $font-5xl, $weight: 700) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: 1.1;
+}
+
+@mixin font-cinzel($size: $font-2xl, $weight: 600) {
+  font-family: $font-cinzel;
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@mixin font-serif($size: $font-lg, $weight: 400) {
+  font-family: $font-serif;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: 1.8;
+}
+
+// =============================================================
+// GOLD TEXT GRADIENT
+// =============================================================
+@mixin gold-text {
+  background: linear-gradient(135deg, $gold-dark 0%, $gold 40%, $gold-shimmer 60%, $gold 80%, $gold-dark 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin gold-text-animate {
+  @include gold-text;
+  background-size: 200% auto;
+  animation: goldShimmer 3s linear infinite;
+}
+
+// =============================================================
+// GLASSMORPHISM
+// =============================================================
+@mixin glass($opacity: 0.6) {
+  background: rgba(20, 14, 10, $opacity);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $glass-border;
+}
+
+@mixin glass-light($opacity: 0.7) {
+  background: rgba(255, 248, 232, $opacity);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+// =============================================================
+// GOLD BORDER GRADIENT
+// =============================================================
+@mixin gold-border($width: 1px) {
+  border: $width solid transparent;
+  background-clip: padding-box;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -$width;
+    border-radius: inherit;
+    background: linear-gradient(135deg, $gold-dark, $gold, $gold-shimmer, $gold, $gold-dark);
+    z-index: -1;
+  }
+}
+
+// =============================================================
+// HOVER LIFT
+// =============================================================
+@mixin hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), $shadow-gold;
+  }
+}
+
+// =============================================================
+// ABSOLUTE FILL
+// =============================================================
+@mixin fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// =============================================================
+// SECTION HEADING
+// =============================================================
+@mixin section-heading {
+  text-align: center;
+  margin-bottom: $spacing-16;
+
+  .eyebrow {
+    @include font-cinzel($font-sm, 500);
+    color: $gold;
+    letter-spacing: 0.3em;
+    display: block;
+    margin-bottom: $spacing-4;
+  }
+
+  h2 {
+    @include font-display($font-6xl);
+    color: $cream;
+    margin-bottom: $spacing-6;
+
+    @include tablet {
+      font-size: $font-4xl;
+    }
+
+    @include mobile {
+      font-size: $font-3xl;
+    }
+  }
+
+  .subtitle {
+    @include font-serif($font-xl);
+    color: $text-muted;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// =============================================================
+// ORNAMENTAL DIVIDER
+// =============================================================
+@mixin ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  margin: $spacing-8 auto;
+  max-width: 300px;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, $gold);
+  }
+
+  &::after {
+    background: linear-gradient(to left, transparent, $gold);
+  }
+}
+
+// =============================================================
+// BUTTON MIXINS
+// =============================================================
+@mixin btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-4 $spacing-8;
+  background: linear-gradient(135deg, $gold-dark, $gold, $gold-light);
+  color: $dark;
+  border: none;
+  border-radius: $radius-full;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, $gold-light, $gold-shimmer);
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  &:hover::before { opacity: 1; }
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-gold-strong; }
+  &:active { transform: translateY(0); }
+}
+
+@mixin btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-4 $spacing-8;
+  background: transparent;
+  color: $gold;
+  border: 1px solid $gold;
+  border-radius: $radius-full;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    background: $gold;
+    color: $dark;
+    box-shadow: $shadow-gold;
+    transform: translateY(-2px);
+  }
+}
+
+// =============================================================
+// CARD MIXIN
+// =============================================================
+@mixin card {
+  @include glass;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  position: relative;
+  transition: all $transition-slow;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), $shadow-gold;
+    border-color: $border-gold-bright;
+  }
+}
+
+// =============================================================
+// SCROLLBAR
+// =============================================================
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: $dark-tertiary; }
+  &::-webkit-scrollbar-thumb { background: $gold; border-radius: $radius-full; }
+}

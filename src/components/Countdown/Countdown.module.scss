@@ -1,0 +1,204 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.countdown {
+  @include flex-column-center;
+  gap: $spacing-8;
+  padding: $spacing-12 $spacing-8;
+  text-align: center;
+}
+
+.header {
+  @include flex-column-center;
+  gap: $spacing-3;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.3em;
+}
+
+.title {
+  @include font-display($font-4xl);
+  color: $cream;
+
+  @include mobile { font-size: $font-2xl; }
+}
+
+.units {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.colon {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-4xl;
+  @include gold-text;
+  animation: pulse 1s ease-in-out infinite;
+  margin-top: -$spacing-6;
+  line-height: 1;
+
+  @include mobile { font-size: $font-2xl; }
+}
+
+.unit {
+  @include flex-column-center;
+  gap: $spacing-2;
+}
+
+.flip {
+  position: relative;
+  width: 100px;
+  height: 110px;
+  @include flex-center;
+  @include glass(0.4);
+  border-radius: $radius-xl;
+  border-color: $border-gold-bright;
+  overflow: hidden;
+  box-shadow: $shadow-gold;
+
+  @include mobile { width: 72px; height: 80px; }
+}
+
+.number {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-5xl;
+  @include gold-text-animate;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+
+  @include mobile { font-size: $font-3xl; }
+}
+
+.flipTop, .flipBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.2);
+  }
+}
+
+.flipTop {
+  top: 0;
+  border-radius: $radius-xl $radius-xl 0 0;
+  background: rgba(255, 255, 255, 0.02);
+
+  &::after { bottom: 0; }
+}
+
+.flipBottom {
+  bottom: 0;
+  border-radius: 0 0 $radius-xl $radius-xl;
+  background: rgba(0, 0, 0, 0.1);
+
+  &::after { top: 0; }
+}
+
+.label {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.8;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.weddingDate {
+  display: flex;
+  gap: $spacing-8;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  span {
+    font-family: $font-serif;
+    font-size: $font-base;
+    color: $text-muted;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+}
+
+// =============================================================
+// MARRIED STATE
+// =============================================================
+.marriedContainer {
+  @include flex-center;
+  padding: $spacing-16;
+}
+
+.marriedBadge {
+  position: relative;
+  @include flex-column-center;
+  gap: $spacing-4;
+  padding: $spacing-12 $spacing-16;
+  @include glass(0.4);
+  border-radius: $radius-2xl;
+  border-color: $border-gold-bright;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: $shadow-gold-strong;
+
+  @include mobile {
+    padding: $spacing-8;
+  }
+}
+
+.marriedEmoji {
+  font-size: $font-7xl;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.marriedText {
+  @include font-display($font-5xl);
+  @include gold-text-animate;
+
+  @include mobile { font-size: $font-3xl; }
+}
+
+.marriedHeart {
+  font-size: $font-4xl;
+  animation: float 3s ease-in-out infinite;
+}
+
+.marriedSub {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+// Confetti
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confettiPiece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: $gold;
+  top: -10px;
+  left: calc(var(--i) * 5%);
+  animation: petalFall calc(8s + var(--i) * 0.3s) calc(var(--i) * 0.2s) linear infinite;
+  border-radius: 2px;
+  transform: rotate(calc(var(--i) * 20deg));
+
+  &:nth-child(even) { background: $primary; border-radius: 50%; }
+  &:nth-child(3n) { background: $cream; }
+}

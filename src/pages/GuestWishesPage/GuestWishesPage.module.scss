@@ -1,0 +1,355 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 50vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(75, 18, 72, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 70%, rgba(123, 0, 28, 0.2) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+  @include tablet { padding: 0 $spacing-6; }
+  @include mobile { padding: 0 $spacing-4; }
+}
+
+// =============================================================
+// FORM
+// =============================================================
+.formSection {
+  padding: $spacing-12 $spacing-8;
+}
+
+.formCard {
+  max-width: 720px;
+  margin: 0 auto;
+  @include glass(0.5);
+  border-radius: $radius-2xl;
+  padding: $spacing-12 $spacing-8;
+  border-color: $border-gold-bright;
+  box-shadow: $shadow-gold;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $gold, transparent);
+  }
+
+  @include mobile { padding: $spacing-8 $spacing-4; }
+}
+
+.formHeader {
+  @include flex-column-center;
+  gap: $spacing-2;
+  margin-bottom: $spacing-8;
+  text-align: center;
+}
+
+.diya {
+  font-size: $font-4xl;
+  animation: flame 2s ease-in-out infinite;
+}
+
+.formTitle {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-2xl;
+  @include gold-text;
+}
+
+.formSub {
+  @include font-serif($font-base);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.successMsg {
+  background: rgba(45, 125, 45, 0.2);
+  border: 1px solid rgba(45, 125, 45, 0.5);
+  border-radius: $radius-lg;
+  padding: $spacing-4;
+  font-family: $font-serif;
+  color: #90EE90;
+  text-align: center;
+  margin-bottom: $spacing-4;
+}
+
+.form {
+  @include flex-column;
+  gap: $spacing-5;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+
+  @include mobile { grid-template-columns: 1fr; }
+}
+
+.inputGroup {
+  @include flex-column;
+  gap: $spacing-2;
+}
+
+.label {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.8;
+  letter-spacing: 0.15em;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: $spacing-4;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $gold;
+  opacity: 0.5;
+  font-size: $font-sm;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-3 $spacing-4 $spacing-3 $spacing-10;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-gold;
+  border-radius: $radius-lg;
+  color: $cream;
+  font-family: $font-sans;
+  font-size: $font-sm;
+  outline: none;
+  transition: all $transition-base;
+
+  &.noIcon { padding-left: $spacing-4; }
+  &::placeholder { color: $text-muted; opacity: 0.5; }
+  &:focus { border-color: $gold; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+  &.error { border-color: #FF6B6B; }
+}
+
+// Remove padding-left if input doesn't have icon wrapper
+.inputGroup > .input {
+  padding-left: $spacing-4;
+}
+
+.textarea {
+  width: 100%;
+  padding: $spacing-4;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-gold;
+  border-radius: $radius-lg;
+  color: $cream;
+  font-family: $font-serif;
+  font-size: $font-base;
+  line-height: 1.8;
+  outline: none;
+  resize: vertical;
+  min-height: 140px;
+  transition: all $transition-base;
+
+  &::placeholder { color: $text-muted; opacity: 0.5; font-style: italic; }
+  &:focus { border-color: $gold; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+  &.error { border-color: #FF6B6B; }
+}
+
+.charCount {
+  text-align: right;
+  @include font-cinzel($font-xs);
+  color: $text-muted;
+  opacity: 0.4;
+  font-size: 0.65rem;
+}
+
+.errorMsg {
+  font-family: $font-sans;
+  font-size: $font-xs;
+  color: #FF8FAB;
+}
+
+.submitBtn {
+  @include btn-gold;
+  width: 100%;
+  justify-content: center;
+  padding: $spacing-4;
+  font-size: $font-base;
+}
+
+// =============================================================
+// WISHES
+// =============================================================
+.wishesSection {
+  padding: $spacing-8 $spacing-8 $spacing-16;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: $spacing-10;
+}
+
+.sectionTitle {
+  @include font-display($font-3xl);
+  color: $cream;
+}
+
+.wishesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $spacing-6;
+
+  @include mobile { grid-template-columns: 1fr; }
+}
+
+// =============================================================
+// WISH CARD
+// =============================================================
+.wishCard {
+  @include glass(0.35);
+  border-radius: $radius-2xl;
+  padding: $spacing-6;
+  border-color: $border-gold;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: all $transition-slow;
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold;
+  }
+}
+
+.wishHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin-bottom: $spacing-4;
+}
+
+.wishAvatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  @include flex-center;
+  background: linear-gradient(135deg, $primary, $royal-purple);
+  color: $gold;
+  font-size: $font-base;
+  flex-shrink: 0;
+}
+
+.wishAvatarRing {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.wishName {
+  font-family: $font-display;
+  font-size: $font-base;
+  color: $cream;
+  font-weight: 600;
+}
+
+.wishDate {
+  @include font-cinzel($font-xs);
+  color: $text-muted;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-top: 2px;
+}
+
+.wishRelation {
+  margin-left: auto;
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.wishMessage {
+  @include font-serif($font-base);
+  color: $text-muted;
+  line-height: 1.9;
+  font-style: italic;
+}
+
+.wishFooter {
+  margin-top: $spacing-4;
+  padding-top: $spacing-3;
+  border-top: 1px solid $border-gold;
+  text-align: right;
+}
+
+.wishHeart {
+  color: $primary;
+  font-size: $font-lg;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+.wishDecor {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,267 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+// =============================================================
+// HEADER
+// =============================================================
+.header {
+  position: relative;
+  min-height: 60vh;
+  @include flex-center;
+  overflow: hidden;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(123, 0, 28, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(75, 18, 72, 0.25) 0%, transparent 60%),
+    linear-gradient(180deg, $dark-secondary 0%, $dark 100%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 30px,
+      rgba(212, 175, 55, 0.02) 30px, rgba(212, 175, 55, 0.02) 32px
+    );
+  }
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+  max-width: 700px;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-8xl, 700);
+  color: $cream;
+  line-height: 0.9;
+  @include gold-text-animate;
+
+  @include tablet { font-size: $font-6xl; }
+  @include mobile { font-size: $font-4xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+  max-width: 500px;
+}
+
+.headerOrnament {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  margin-top: $spacing-4;
+}
+
+.ornamentLine {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $gold);
+
+  &:last-child { background: linear-gradient(270deg, transparent, $gold); }
+}
+
+.ornamentSymbol {
+  font-size: $font-2xl;
+  color: $primary;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+// =============================================================
+// STORIES
+// =============================================================
+.storiesSection {
+  padding: $spacing-16 $spacing-8;
+  position: relative;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  @include flex-column;
+  gap: $spacing-16;
+}
+
+.timelineLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, $gold, $gold, transparent);
+  transform: translateX(-50%);
+  opacity: 0.3;
+
+  @include tablet { display: none; }
+}
+
+// =============================================================
+// STORY ITEM
+// =============================================================
+.storyItem {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  gap: $spacing-6;
+  align-items: center;
+  position: relative;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $spacing-6;
+  }
+
+  &.left {
+    .storyImage { order: 1; }
+    .timelineDot { order: 2; }
+    .storyContent { order: 3; }
+
+    @include tablet {
+      .timelineDot { display: none; }
+    }
+  }
+
+  &.right {
+    .storyContent { order: 1; text-align: right; }
+    .timelineDot { order: 2; }
+    .storyImage { order: 3; }
+
+    @include tablet {
+      .storyContent { text-align: left; order: 2; }
+      .storyImage { order: 1; }
+      .timelineDot { display: none; }
+    }
+  }
+
+  &.featured {
+    .storyImage {
+      box-shadow: $shadow-gold-strong;
+    }
+    .storyTitle {
+      @include gold-text;
+    }
+  }
+}
+
+.storyImage {
+  position: relative;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  border: 1px solid $border-gold;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-very-slow;
+  }
+
+  &:hover img {
+    transform: scale(1.08);
+  }
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 14, 10, 0.6) 0%, transparent 50%);
+}
+
+.chapterBadge {
+  position: absolute;
+  top: $spacing-4;
+  left: $spacing-4;
+  @include font-cinzel($font-xs, 600);
+  color: $dark;
+  background: $gold;
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  letter-spacing: 0.1em;
+}
+
+.storyContent {
+  @include flex-column;
+  gap: $spacing-4;
+}
+
+.storyDate {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.3em;
+}
+
+.storyTitle {
+  @include font-display($font-3xl, 700);
+  color: $cream;
+  line-height: 1.2;
+
+  @include mobile { font-size: $font-2xl; }
+}
+
+.storyText {
+  @include font-serif($font-base);
+  color: $text-muted;
+  line-height: 1.9;
+}
+
+.storyQuote {
+  border-left: 3px solid $gold;
+  padding-left: $spacing-4;
+  @include font-serif($font-lg);
+  font-style: italic;
+  color: $gold;
+  opacity: 0.8;
+
+  .right & {
+    border-left: none;
+    border-right: 3px solid $gold;
+    padding-left: 0;
+    padding-right: $spacing-4;
+  }
+}
+
+// =============================================================
+// TIMELINE DOT
+// =============================================================
+.timelineDot {
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.dotInner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: $gold;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+  }
+}

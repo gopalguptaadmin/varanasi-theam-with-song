@@ -1,0 +1,106 @@
+const memoriesData = [
+  {
+    id: 1,
+    title: 'First Sunrise Together',
+    date: 'March 21, 2019',
+    story: 'We stayed up all night talking at the ghat and watched the sun rise over the Ganga. The sky turned pink, then gold. Neither of us wanted to leave.',
+    photos: [
+      'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=500&h=400&q=80',
+      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&h=500&q=80',
+    ],
+    reactions: { heart: 248, fire: 89, star: 156 },
+    category: 'Milestones',
+    mood: 'Magical',
+  },
+  {
+    id: 2,
+    title: 'Our First Rain Together',
+    date: 'July 15, 2019',
+    story: 'It started drizzling near Lanka Crossing. We had no umbrella. We ran, laughing, and ended up completely soaked outside a chai stall. Best chai of my life.',
+    photos: [
+      'https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=500&h=400&q=80',
+    ],
+    reactions: { heart: 312, fire: 67, star: 204 },
+    category: 'Adventures',
+    mood: 'Joyful',
+  },
+  {
+    id: 3,
+    title: 'The Lost Evening',
+    date: 'October 8, 2019',
+    story: 'We got completely lost in the bylanes of old Varanasi during Diwali. Every narrow lane was lit with diyas. We stumbled upon a private temple courtyard where a raga was being performed. We sat there for two hours.',
+    photos: [
+      'https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=500&h=400&q=80',
+      'https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?auto=format&fit=crop&w=500&h=400&q=80',
+    ],
+    reactions: { heart: 445, fire: 98, star: 367 },
+    category: 'Adventures',
+    mood: 'Ethereal',
+  },
+  {
+    id: 4,
+    title: 'The Letter That Made Her Cry',
+    date: 'February 14, 2021',
+    story: 'I sent her a six-page handwritten letter from Mumbai on Valentine\'s Day. She called me crying, said she\'d read it fourteen times. I saved her voice message saying that.',
+    photos: [
+      'https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?auto=format&fit=crop&w=400&h=500&q=80',
+    ],
+    reactions: { heart: 678, fire: 45, star: 523 },
+    category: 'Love Letters',
+    mood: 'Tender',
+  },
+  {
+    id: 5,
+    title: 'The Boat in the Ganga',
+    date: 'November 11, 2022',
+    story: 'She visited me in Mumbai. I surprised her with a weekend trip back to Varanasi. We took a dawn boat ride and she cried — she hadn\'t realized how much she\'d missed home.',
+    photos: [
+      'https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=600&h=400&q=80',
+      'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&h=600&q=80',
+    ],
+    reactions: { heart: 534, fire: 112, star: 423 },
+    category: 'Surprises',
+    mood: 'Nostalgic',
+  },
+  {
+    id: 6,
+    title: 'Cooking Disaster',
+    date: 'March 5, 2023',
+    story: 'She tried to teach me to make aloo puri. I burnt two batches, over-salted the third, and somehow set off the smoke alarm. She laughed until she cried. We ordered from outside.',
+    photos: [
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&h=400&q=80',
+    ],
+    reactions: { heart: 387, fire: 201, star: 298 },
+    category: 'Everyday Magic',
+    mood: 'Hilarious',
+  },
+  {
+    id: 7,
+    title: 'The Proposal Night',
+    date: 'February 14, 2023',
+    story: 'I had rehearsed a whole speech. When the moment came, standing at Dashashwamedh Ghat with the aarti behind me, I forgot every word. I just said "I can\'t imagine my life without you. Will you be my forever?" She said yes before I could say anything else.',
+    photos: [
+      'https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=600&h=400&q=80',
+      'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=500&h=500&q=80',
+      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=400&h=600&q=80',
+    ],
+    reactions: { heart: 1248, fire: 567, star: 987 },
+    category: 'Milestones',
+    mood: 'Life-changing',
+    featured: true,
+  },
+  {
+    id: 8,
+    title: 'First Meeting His Parents',
+    date: 'April 5, 2023',
+    story: 'I was so nervous I forgot my own surname. His mother opened the door, took one look at me, and said "Finally, you\'re here." I knew then everything would be okay.',
+    photos: [
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&h=400&q=80',
+    ],
+    reactions: { heart: 445, fire: 78, star: 356 },
+    category: 'Family',
+    mood: 'Heartwarming',
+  },
+];
+
+export default memoriesData;

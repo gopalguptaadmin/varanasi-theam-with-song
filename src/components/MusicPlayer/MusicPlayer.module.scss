@@ -1,0 +1,231 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.player {
+  position: fixed;
+  bottom: $spacing-6;
+  right: $spacing-6;
+  z-index: $z-overlay;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: $spacing-3;
+
+  @include mobile {
+    bottom: $spacing-4;
+    right: $spacing-4;
+  }
+}
+
+.toggle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  @include flex-center;
+  background: linear-gradient(135deg, $primary, $royal-purple);
+  border: 2px solid $gold;
+  color: $gold;
+  font-size: $font-lg;
+  cursor: none;
+  position: relative;
+  transition: all $transition-base;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), $shadow-gold;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), $shadow-gold-strong;
+  }
+
+  &.playing {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+}
+
+.musicIcon {
+  position: relative;
+  z-index: 1;
+}
+
+// Animated bars when playing
+.bars {
+  position: absolute;
+  inset: 0;
+  @include flex-center;
+  gap: 2px;
+  opacity: 0.3;
+
+  span {
+    width: 3px;
+    background: $gold;
+    border-radius: $radius-full;
+    animation: barDance 0.8s ease-in-out infinite alternate;
+
+    &:nth-child(1) { height: 12px; animation-delay: 0s; }
+    &:nth-child(2) { height: 20px; animation-delay: 0.15s; }
+    &:nth-child(3) { height: 16px; animation-delay: 0.3s; }
+    &:nth-child(4) { height: 24px; animation-delay: 0.45s; }
+  }
+}
+
+@keyframes barDance {
+  from { transform: scaleY(0.5); }
+  to { transform: scaleY(1); }
+}
+
+// Panel
+.panel {
+  @include glass(0.9);
+  border-radius: $radius-xl;
+  padding: $spacing-4;
+  width: 260px;
+  border-color: $border-gold-bright;
+  box-shadow: $shadow-dark, $shadow-gold;
+
+  @include mobile {
+    width: 240px;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  margin-bottom: $spacing-4;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  color: $gold;
+  letter-spacing: 0.1em;
+
+  svg:first-child { flex-shrink: 0; }
+  span { flex: 1; }
+}
+
+.closeBtn {
+  color: $text-muted;
+  cursor: none;
+  transition: color $transition-fast;
+  padding: $spacing-1;
+
+  &:hover { color: $gold; }
+}
+
+.trackInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin-bottom: $spacing-4;
+}
+
+.disc {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary, $royal-purple);
+  border: 2px solid $gold;
+  @include flex-center;
+  font-family: serif;
+  font-size: $font-xl;
+  color: $gold;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  flex-shrink: 0;
+}
+
+.trackName {
+  font-family: $font-serif;
+  font-size: $font-sm;
+  color: $cream;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.trackLabel {
+  font-family: $font-cinzel;
+  font-size: $font-xs;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+}
+
+.controls {
+  @include flex-center;
+  gap: $spacing-4;
+  margin-bottom: $spacing-4;
+}
+
+.ctrlBtn {
+  color: $text-muted;
+  font-size: $font-xl;
+  cursor: none;
+  transition: color $transition-fast, transform $transition-fast;
+
+  &:hover {
+    color: $gold;
+    transform: scale(1.2);
+  }
+}
+
+.playBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  @include flex-center;
+  background: linear-gradient(135deg, $gold-dark, $gold);
+  color: $dark;
+  font-size: $font-base;
+  cursor: none;
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-gold;
+    transform: scale(1.1);
+  }
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin-bottom: $spacing-3;
+}
+
+.volBtn {
+  color: $gold;
+  font-size: $font-base;
+  cursor: none;
+  flex-shrink: 0;
+  transition: color $transition-fast;
+
+  &:hover { color: $gold-shimmer; }
+}
+
+.slider {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 3px;
+  border-radius: $radius-full;
+  background: rgba(212, 175, 55, 0.2);
+  outline: none;
+  cursor: none;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $gold;
+    cursor: none;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  }
+
+  &::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, $gold 0%, $gold calc(var(--val, 40) * 1%), rgba(212, 175, 55, 0.2) calc(var(--val, 40) * 1%));
+  }
+}
+
+.note {
+  font-family: $font-cinzel;
+  font-size: 0.6rem;
+  color: rgba(245, 237, 212, 0.3);
+  text-align: center;
+  letter-spacing: 0.05em;
+}

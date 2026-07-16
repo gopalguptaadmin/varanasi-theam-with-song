@@ -1,0 +1,368 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 55vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(123, 0, 28, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+  @include tablet { padding: 0 $spacing-6; }
+  @include mobile { padding: 0 $spacing-4; }
+}
+
+.memoriesSection {
+  padding: $spacing-12 $spacing-8 $spacing-16;
+}
+
+// =============================================================
+// GRID
+// =============================================================
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $spacing-6;
+
+  @include tablet {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =============================================================
+// CARD
+// =============================================================
+.card {
+  @include glass(0.35);
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  border-color: $border-gold;
+  cursor: none;
+  position: relative;
+  transition: all $transition-slow;
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), $shadow-gold;
+  }
+
+  &.featured {
+    border-color: $gold;
+    box-shadow: $shadow-gold;
+
+    .cardTitle {
+      @include gold-text;
+    }
+  }
+}
+
+.cardImg {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-very-slow;
+  }
+
+  .card:hover & img {
+    transform: scale(1.06);
+  }
+}
+
+.cardImgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 14, 10, 0.6) 0%, transparent 50%);
+}
+
+.photoCount {
+  position: absolute;
+  bottom: $spacing-3;
+  right: $spacing-3;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  @include font-cinzel($font-xs);
+  color: $cream;
+  background: rgba(20, 14, 10, 0.8);
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+}
+
+.cardBody {
+  padding: $spacing-5;
+  @include flex-column;
+  gap: $spacing-3;
+}
+
+.cardMeta {
+  display: flex;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+}
+
+.cardCategory, .cardMood {
+  @include font-cinzel($font-xs, 500);
+  padding: $spacing-1 $spacing-3;
+  border-radius: $radius-full;
+  letter-spacing: 0.1em;
+}
+
+.cardCategory {
+  color: $gold;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+}
+
+.cardMood {
+  color: $text-muted;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cardTitle {
+  @include font-display($font-xl, 600);
+  color: $cream;
+  line-height: 1.3;
+}
+
+.cardDate {
+  @include font-cinzel($font-xs);
+  color: $gold;
+  opacity: 0.6;
+  letter-spacing: 0.15em;
+}
+
+.cardStory {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  line-height: 1.8;
+}
+
+.cardReactions {
+  display: flex;
+  gap: $spacing-3;
+  padding-top: $spacing-2;
+  border-top: 1px solid $border-gold;
+  flex-wrap: wrap;
+}
+
+.reaction {
+  font-size: $font-sm;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+}
+
+.cardShimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+
+  .card:hover & {
+    left: 150%;
+  }
+}
+
+// =============================================================
+// MODAL
+// =============================================================
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba(10, 8, 5, 0.95);
+  backdrop-filter: blur(20px);
+  @include flex-center;
+  padding: $spacing-8;
+  overflow-y: auto;
+}
+
+.modalContent {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  @include glass(0.7);
+  border-radius: $radius-2xl;
+  border-color: $border-gold-bright;
+  box-shadow: $shadow-gold-strong;
+  overflow: hidden;
+}
+
+.closeBtn {
+  position: absolute;
+  top: $spacing-4;
+  right: $spacing-4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  @include flex-center;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+  color: $gold;
+  cursor: none;
+  z-index: 10;
+  transition: all $transition-fast;
+
+  &:hover { background: rgba(212, 175, 55, 0.2); }
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @include tablet { grid-template-columns: 1fr; }
+}
+
+.modalImgs {
+  @include flex-column;
+  gap: $spacing-2;
+  padding: $spacing-6;
+}
+
+.mainImg {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.thumbRow {
+  display: flex;
+  gap: $spacing-2;
+  overflow-x: auto;
+  @include hide-scrollbar;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 60px;
+  height: 45px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: none;
+  transition: border-color $transition-fast;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  &.active, &:hover { border-color: $gold; }
+}
+
+.modalInfo {
+  padding: $spacing-8 $spacing-6;
+  @include flex-column;
+  gap: $spacing-4;
+  border-left: 1px solid $border-gold;
+
+  @include tablet { border-left: none; border-top: 1px solid $border-gold; }
+}
+
+.modalCategory {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+}
+
+.modalTitle {
+  @include font-display($font-2xl, 700);
+  color: $cream;
+}
+
+.modalDate {
+  @include font-cinzel($font-sm);
+  color: $gold;
+  opacity: 0.6;
+  letter-spacing: 0.15em;
+}
+
+.modalStory {
+  @include font-serif($font-base);
+  color: $text-muted;
+  line-height: 1.9;
+}
+
+.reactions {
+  display: flex;
+  gap: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $border-gold;
+}
+
+.reactionItem {
+  @include flex-column-center;
+  gap: $spacing-1;
+}
+
+.reactionEmoji {
+  font-size: $font-xl;
+}
+
+.reactionCount {
+  @include font-cinzel($font-xs, 600);
+  color: $gold;
+  letter-spacing: 0.1em;
+}

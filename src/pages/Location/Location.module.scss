@@ -1,0 +1,300 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 50vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 40% 40%, rgba(123, 0, 28, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+  @include tablet { padding: 0 $spacing-6; }
+  @include mobile { padding: 0 $spacing-4; }
+}
+
+// =============================================================
+// VENUE
+// =============================================================
+.venueSection {
+  padding: $spacing-12 $spacing-8;
+}
+
+.venueCard {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: $spacing-8;
+  @include glass(0.4);
+  border-radius: $radius-2xl;
+  border-color: $border-gold-bright;
+  overflow: hidden;
+  box-shadow: $shadow-gold;
+
+  @include laptop { grid-template-columns: 1fr; }
+}
+
+.venueInfo {
+  padding: $spacing-10;
+  @include flex-column;
+  gap: $spacing-4;
+
+  @include mobile { padding: $spacing-6; }
+}
+
+.venueBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  @include font-cinzel($font-xs, 600);
+  color: $gold;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-full;
+  letter-spacing: 0.15em;
+  width: fit-content;
+}
+
+.venueName {
+  @include font-display($font-3xl, 700);
+  color: $cream;
+  line-height: 1.2;
+
+  @include mobile { font-size: $font-2xl; }
+}
+
+.venueAddress {
+  @include font-serif($font-base);
+  color: $text-muted;
+  line-height: 1.7;
+}
+
+.venueDetails {
+  @include flex-column;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: $radius-lg;
+  border: 1px solid $border-gold;
+}
+
+.venueDetail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.detailLabel {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+}
+
+.detailValue {
+  @include font-serif($font-base);
+  color: $cream;
+  text-align: right;
+}
+
+.directionsBtn {
+  @include btn-gold;
+  width: fit-content;
+}
+
+// Map
+.mapWrapper {
+  position: relative;
+  min-height: 400px;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    border: none;
+    display: block;
+  }
+
+  @include laptop {
+    min-height: 300px;
+    iframe { min-height: 300px; }
+  }
+}
+
+.mapOverlay {
+  position: absolute;
+  inset: 0;
+  border: 2px solid $border-gold;
+  pointer-events: none;
+}
+
+// =============================================================
+// EVENTS
+// =============================================================
+.eventsSection {
+  padding: $spacing-8 $spacing-8 $spacing-12;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: $spacing-10;
+}
+
+.sectionTitle {
+  @include font-display($font-4xl);
+  color: $cream;
+  @include mobile { font-size: $font-2xl; }
+}
+
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $spacing-4;
+}
+
+.eventItem {
+  @include glass(0.4);
+  border-radius: $radius-xl;
+  padding: $spacing-5 $spacing-6;
+  display: flex;
+  gap: $spacing-4;
+  align-items: flex-start;
+  border-color: $border-gold;
+  transition: all $transition-slow;
+  cursor: default;
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold;
+  }
+}
+
+.eventDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.eventName {
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  color: $cream;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: $spacing-2;
+}
+
+.eventDate {
+  font-family: $font-sans;
+  font-size: $font-xs;
+  color: $gold;
+  opacity: 0.7;
+  margin-bottom: $spacing-1;
+}
+
+.eventVenue {
+  font-family: $font-sans;
+  font-size: $font-xs;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+
+  svg { color: $gold; flex-shrink: 0; }
+}
+
+// =============================================================
+// TRAVEL
+// =============================================================
+.travelSection {
+  padding: $spacing-8 $spacing-8 $spacing-16;
+}
+
+.travelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $spacing-6;
+}
+
+.travelCard {
+  @include glass(0.35);
+  border-radius: $radius-xl;
+  padding: $spacing-8 $spacing-6;
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-4;
+  text-align: center;
+  border-color: $border-gold;
+  transition: all $transition-slow;
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold;
+    transform: translateY(-6px);
+  }
+}
+
+.travelIcon {
+  font-size: $font-4xl;
+  color: $gold;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+}
+
+.travelTitle {
+  font-family: $font-cinzel;
+  font-size: $font-base;
+  color: $cream;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.travelText {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  line-height: 1.7;
+}

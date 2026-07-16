@@ -1,0 +1,322 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 55vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(75, 18, 72, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(123, 0, 28, 0.2) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+  max-width: 600px;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  line-height: 0.9;
+
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+// =============================================================
+// TIMELINE
+// =============================================================
+.timelineSection {
+  padding: $spacing-16 $spacing-8 $spacing-32;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  @include flex-column;
+  gap: $spacing-8;
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, $gold, $gold, transparent);
+  transform: translateX(-50%);
+  opacity: 0.3;
+
+  @include tablet { left: 24px; }
+}
+
+// =============================================================
+// EVENT
+// =============================================================
+.event {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: flex-start;
+  gap: $spacing-4;
+
+  @include tablet {
+    grid-template-columns: 60px 1fr;
+    .node { order: 1; }
+    .card { order: 2; }
+  }
+
+  &.left {
+    .card { order: 1; }
+    .node { order: 2; }
+    &::after {
+      content: '';
+      order: 3; // must be > 2 so it falls into col 3
+    }
+
+    @include tablet {
+      &::after { display: none; }
+      .node { order: 1; } // col 1 = 60px on tablet
+      .card { order: 2; } // col 2 = 1fr on tablet
+    }
+  }
+
+  &.right {
+    .node { order: 2; }
+    .card { order: 3; }
+    // Empty first col spacer
+    &::before {
+      content: '';
+      order: 1;
+    }
+
+    @include tablet {
+      &::before { display: none; }
+      .node { order: 1; }
+      .card { order: 2; }
+    }
+  }
+
+  &.featured .card {
+    border-color: $gold;
+    box-shadow: $shadow-gold;
+  }
+}
+
+// =============================================================
+// CARD
+// =============================================================
+.card {
+  @include glass(0.4);
+  border-radius: $radius-xl;
+  padding: $spacing-6;
+  border-color: $border-gold;
+  transition: all $transition-slow;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+
+  // Shimmer
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $gold, transparent);
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  &:hover {
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold;
+    transform: translateY(-4px);
+
+    &::before { opacity: 1; }
+  }
+}
+
+.iconBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  @include flex-center;
+  font-size: $font-lg;
+  margin-bottom: $spacing-4;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.cardHeader {
+  @include flex-between;
+  align-items: flex-start;
+  gap: $spacing-3;
+  margin-bottom: $spacing-3;
+}
+
+.eventDate {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+  display: block;
+  margin-bottom: $spacing-1;
+}
+
+.eventTitle {
+  @include font-display($font-xl, 700);
+  color: $cream;
+}
+
+.eventSubtitle {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.expandBtn {
+  color: $gold;
+  opacity: 0.6;
+  padding: $spacing-2;
+  cursor: none;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+
+  &:hover { opacity: 1; transform: scale(1.2); }
+}
+
+.meta {
+  display: flex;
+  gap: $spacing-6;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-4;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    @include font-cinzel($font-xs, 400);
+    color: $text-muted;
+    letter-spacing: 0.05em;
+
+    svg { color: $gold; font-size: 0.7rem; }
+  }
+}
+
+.desc {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  line-height: 1.7;
+}
+
+// =============================================================
+// EXPANDED
+// =============================================================
+.expandedContent {
+  overflow: hidden;
+  margin-top: $spacing-4;
+  border-top: 1px solid $border-gold;
+  padding-top: $spacing-4;
+}
+
+.fullDesc {
+  @include font-serif($font-base);
+  color: $text-muted;
+  line-height: 1.9;
+  margin-bottom: $spacing-4;
+}
+
+.imagesSection {
+  @include flex-column;
+  gap: $spacing-3;
+}
+
+.mainImage {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.thumbRow {
+  display: flex;
+  gap: $spacing-2;
+  overflow-x: auto;
+  @include hide-scrollbar;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 60px;
+  height: 45px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: border-color $transition-fast;
+  cursor: none;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  &.active, &:hover {
+    border-color: $gold;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  }
+}
+
+// =============================================================
+// NODE
+// =============================================================
+.node {
+  @include flex-center;
+  padding-top: $spacing-6;
+  flex-shrink: 0;
+}
+
+.nodeInner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px currentColor;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+}

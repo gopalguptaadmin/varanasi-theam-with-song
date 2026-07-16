@@ -1,0 +1,312 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.navbar {
+  position: fixed;
+  top: $spacing-4;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $z-navbar;
+  width: calc(100% - #{$spacing-8});
+  max-width: 1400px;
+  @include glass(0.4);
+  border-radius: $radius-2xl;
+  transition: all $transition-slow;
+
+  @include tablet {
+    width: calc(100% - #{$spacing-6});
+    top: $spacing-3;
+  }
+
+  &.scrolled {
+    @include glass(0.75);
+    border-color: $border-gold-bright;
+    box-shadow: $shadow-gold, $shadow-dark;
+    top: $spacing-3;
+  }
+}
+
+.inner {
+  @include flex-between;
+  padding: $spacing-3 $spacing-6;
+  gap: $spacing-4;
+}
+
+.goldLine {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $gold, transparent);
+  opacity: 0;
+  transition: opacity $transition-slow;
+  border-radius: $radius-full;
+  margin: 0 $spacing-8;
+
+  .scrolled & {
+    opacity: 0.4;
+  }
+}
+
+// =============================================================
+// LOGO
+// =============================================================
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  font-family: $font-cinzel-decorative;
+  font-size: $font-xl;
+  font-weight: 900;
+  color: $cream;
+  text-decoration: none;
+  transition: all $transition-base;
+  flex-shrink: 0;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.logoR, .logoA {
+  @include gold-text;
+  font-size: $font-2xl;
+}
+
+.logoHeart {
+  color: $primary;
+  font-size: $font-lg;
+  animation: heartbeat 2s ease-in-out infinite;
+  margin: 0 2px;
+}
+
+// =============================================================
+// DESKTOP NAV
+// =============================================================
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  overflow-x: auto;
+  @include hide-scrollbar;
+
+  @include laptop {
+    display: none;
+  }
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  font-family: $font-cinzel;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $text-muted;
+  text-decoration: none;
+  position: relative;
+  transition: color $transition-base;
+  white-space: nowrap;
+
+  &:hover {
+    color: $gold;
+  }
+
+  &.active {
+    color: $gold;
+
+    .linkUnderline {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.navIcon {
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.linkUnderline {
+  position: absolute;
+  bottom: 0;
+  left: $spacing-3;
+  right: $spacing-3;
+  height: 1px;
+  background: $gold;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform $transition-base;
+}
+
+// =============================================================
+// CONTROLS
+// =============================================================
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  @include flex-center;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+  color: $gold;
+  font-size: $font-sm;
+  cursor: none;
+  transition: all $transition-base;
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: $gold;
+    box-shadow: $shadow-gold;
+  }
+}
+
+.hamburger {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid $border-gold;
+  color: $gold;
+  font-size: $font-lg;
+  cursor: none;
+  transition: all $transition-base;
+  display: none;
+
+  @include laptop {
+    display: flex;
+  }
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  &.open {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: $gold;
+  }
+}
+
+// =============================================================
+// MOBILE MENU
+// =============================================================
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  @include glass(0.95);
+  border-left: 1px solid $border-gold;
+  z-index: $z-modal;
+  overflow-y: auto;
+  @include custom-scrollbar;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.mobileMenuInner {
+  @include flex-column;
+  height: 100%;
+  padding: $spacing-8 $spacing-6;
+  gap: $spacing-6;
+}
+
+.mobileLogo {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-xl;
+  @include gold-text;
+  text-align: center;
+  padding-bottom: $spacing-6;
+  border-bottom: 1px solid $border-gold;
+}
+
+.mobileNavList {
+  list-style: none;
+  @include flex-column;
+  gap: $spacing-2;
+  flex: 1;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-4 $spacing-4;
+  border-radius: $radius-lg;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: $text-muted;
+  text-decoration: none;
+  transition: all $transition-base;
+  border: 1px solid transparent;
+
+  svg {
+    font-size: $font-base;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $gold;
+    background: rgba(212, 175, 55, 0.08);
+    border-color: $border-gold;
+  }
+
+  &.active {
+    color: $gold;
+    background: rgba(212, 175, 55, 0.12);
+    border-color: $border-gold;
+  }
+}
+
+.mobileControls {
+  @include flex-column;
+  gap: $spacing-3;
+  padding-top: $spacing-6;
+  border-top: 1px solid $border-gold;
+}
+
+.mobileBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-lg;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid $border-gold;
+  color: $gold;
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  cursor: none;
+  transition: all $transition-base;
+  letter-spacing: 0.1em;
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.18);
+  }
+}
+
+// =============================================================
+// OVERLAY
+// =============================================================
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: calc(#{$z-modal} - 1);
+  backdrop-filter: blur(4px);
+  cursor: none;
+}

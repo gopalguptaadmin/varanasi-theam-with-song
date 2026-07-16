@@ -1,0 +1,239 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations';
+
+// =============================================================
+// CSS RESET & BASE
+// =============================================================
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: $dark;
+  color: $text-light;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: none;
+
+  &.light-mode {
+    background-color: $light-bg;
+    color: $light-text;
+  }
+}
+
+// =============================================================
+// SCROLLBAR
+// =============================================================
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $dark-secondary; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, $gold-dark, $gold, $gold-light);
+  border-radius: $radius-full;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.25);
+  color: $cream;
+}
+
+// =============================================================
+// BASE ELEMENTS
+// =============================================================
+a {
+  color: $gold;
+  text-decoration: none;
+  transition: color $transition-fast;
+  &:hover { color: $gold-light; }
+}
+
+button {
+  cursor: none;
+  border: none;
+  background: none;
+  font-family: $font-sans;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// =============================================================
+// UTILITY CLASSES
+// =============================================================
+
+// Gold text
+.gold-text {
+  @include gold-text;
+}
+
+.gold-text-animate {
+  @include gold-text-animate;
+}
+
+// Section wrapper
+.section {
+  position: relative;
+  padding: $spacing-32 $spacing-8;
+  overflow: hidden;
+
+  @include tablet {
+    padding: $spacing-24 $spacing-6;
+  }
+
+  @include mobile {
+    padding: $spacing-16 $spacing-4;
+  }
+}
+
+// Container
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+
+  @include tablet {
+    padding: 0 $spacing-6;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-4;
+  }
+}
+
+// Section heading utility
+.section-heading {
+  @include section-heading;
+}
+
+// Gold line divider
+.gold-divider {
+  @include ornament-divider;
+  color: $gold;
+  font-size: $font-xl;
+}
+
+// Eyebrow text
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: $spacing-4;
+}
+
+// Glass card
+.glass-card {
+  @include glass;
+  border-radius: $radius-xl;
+  overflow: hidden;
+}
+
+// Btn gold
+.btn-gold {
+  @include btn-gold;
+}
+
+.btn-outline-gold {
+  @include btn-outline-gold;
+}
+
+// Hide scrollbar but allow scroll
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// Text utilities
+.text-center { text-align: center; }
+.text-gold { color: $gold; }
+.text-cream { color: $cream; }
+.text-muted { color: $text-muted; }
+
+// Overflow hidden
+.overflow-hidden { overflow: hidden; }
+
+// =============================================================
+// SWIPER OVERRIDES
+// =============================================================
+.swiper-pagination-bullet {
+  background: $gold !important;
+  opacity: 0.4;
+  width: 8px;
+  height: 8px;
+  transition: all $transition-base;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  transform: scale(1.4);
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: $gold !important;
+  &::after { font-size: $font-xl !important; }
+}
+
+// =============================================================
+// LIGHT MODE OVERRIDES
+// =============================================================
+.light-mode {
+  .glass-card {
+    background: rgba(255, 248, 232, 0.7);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+
+  .eyebrow { color: $primary; }
+}
+
+// =============================================================
+// ORNAMENTAL PATTERNS (SVG background patterns via CSS)
+// =============================================================
+.banarasi-pattern {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.03) 10px,
+      rgba(212, 175, 55, 0.03) 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.03) 10px,
+      rgba(212, 175, 55, 0.03) 20px
+    );
+}
+
+// =============================================================
+// PAGE WRAPPER
+// =============================================================
+.page {
+  min-height: 100vh;
+  position: relative;
+}
+
+// =============================================================
+// FOCUS STYLES (accessibility)
+// =============================================================
+:focus-visible {
+  outline: 2px solid $gold;
+  outline-offset: 4px;
+  border-radius: $radius-sm;
+}

@@ -1,0 +1,76 @@
+@use '../../styles/variables' as *;
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $gold;
+  pointer-events: none;
+  z-index: $z-cursor;
+  box-shadow: 0 0 10px $gold, 0 0 20px rgba(212, 175, 55, 0.5);
+  transition: width 0.15s, height 0.15s, background 0.15s, box-shadow 0.15s;
+
+  &.hover {
+    width: 6px;
+    height: 6px;
+    background: $gold-shimmer;
+    box-shadow: 0 0 15px $gold-shimmer, 0 0 30px rgba(255, 232, 112, 0.6);
+  }
+
+  &.clicking {
+    transform-origin: center;
+    width: 6px;
+    height: 6px;
+    background: $white;
+  }
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  pointer-events: none;
+  z-index: calc(#{$z-cursor} - 1);
+  transition: width 0.25s, height 0.25s, border-color 0.25s, opacity 0.25s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  &.hover {
+    width: 60px;
+    height: 60px;
+    border-color: $gold;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+  }
+
+  &.clicking {
+    width: 20px;
+    height: 20px;
+    border-color: $gold-shimmer;
+    opacity: 0.5;
+  }
+}
+
+@media (pointer: coarse) {
+  .dot, .ring { display: none; }
+}

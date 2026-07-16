@@ -1,0 +1,213 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.footer {
+  position: relative;
+  background: linear-gradient(180deg, $dark 0%, $dark-secondary 50%, #0A0804 100%);
+  overflow: hidden;
+}
+
+.patternTop,
+.patternBottom {
+  height: 4px;
+  background: linear-gradient(90deg, transparent, $gold-dark, $gold, $gold-light, $gold, $gold-dark, transparent);
+}
+
+.patternTop {
+  &::before {
+    content: '';
+    display: block;
+    height: 20px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 10px,
+      rgba(212, 175, 55, 0.1) 10px,
+      rgba(212, 175, 55, 0.1) 12px
+    );
+  }
+}
+
+.content {
+  @include flex-column-center;
+  gap: $spacing-8;
+  padding: $spacing-16 $spacing-8 $spacing-12;
+  text-align: center;
+}
+
+// =============================================================
+// ORNAMENT
+// =============================================================
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: $spacing-6;
+  width: 100%;
+  max-width: 400px;
+}
+
+.ornamentLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $gold);
+
+  &:last-child {
+    background: linear-gradient(270deg, transparent, $gold);
+  }
+}
+
+.ornamentIcon {
+  font-family: serif;
+  font-size: $font-3xl;
+  color: $gold;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+// =============================================================
+// BRANDING
+// =============================================================
+.branding {
+  @include flex-column-center;
+  gap: $spacing-2;
+}
+
+.names {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-4xl;
+  @include gold-text;
+  line-height: 1.2;
+
+  @include mobile {
+    font-size: $font-2xl;
+  }
+}
+
+.tagline {
+  font-family: $font-serif;
+  font-size: $font-xl;
+  font-style: italic;
+  color: $text-muted;
+}
+
+.venue {
+  font-family: $font-cinzel;
+  font-size: $font-sm;
+  color: $gold;
+  opacity: 0.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+// =============================================================
+// HASHTAG
+// =============================================================
+.hashtag {
+  font-family: $font-cinzel;
+  font-size: $font-lg;
+  color: $gold;
+  letter-spacing: 0.15em;
+  padding: $spacing-3 $spacing-8;
+  border: 1px solid $border-gold;
+  border-radius: $radius-full;
+  background: rgba(212, 175, 55, 0.05);
+  transition: all $transition-base;
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: $shadow-gold;
+  }
+}
+
+// =============================================================
+// NAV
+// =============================================================
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-3 $spacing-6;
+
+  a {
+    font-family: $font-cinzel;
+    font-size: $font-xs;
+    color: $text-muted;
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $gold;
+    }
+
+    &.active {
+      color: $gold;
+    }
+  }
+}
+
+// =============================================================
+// SOCIAL
+// =============================================================
+.social {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.socialLink {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  @include flex-center;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid $border-gold;
+  color: $gold;
+  font-size: $font-lg;
+  transition: all $transition-base;
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.2);
+    box-shadow: $shadow-gold;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+// =============================================================
+// BOTTOM
+// =============================================================
+.divider {
+  width: 100%;
+  max-width: 500px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $border-gold, transparent);
+}
+
+.bottom {
+  @include flex-column-center;
+  gap: $spacing-2;
+}
+
+.bottom p {
+  font-family: $font-serif;
+  font-size: $font-base;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.heartIcon {
+  color: $primary;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.copyright {
+  font-family: $font-cinzel;
+  font-size: $font-xs;
+  color: rgba(245, 237, 212, 0.3) !important;
+  letter-spacing: 0.15em;
+}

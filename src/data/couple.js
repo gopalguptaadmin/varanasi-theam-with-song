@@ -1,0 +1,52 @@
+const coupleData = {
+  groom: {
+    name: 'Rahul Kumar Sharma',
+    shortName: 'Rahul',
+    age: 28,
+    birthDate: 'March 15, 1997',
+    birthPlace: 'Varanasi, Uttar Pradesh',
+    occupation: 'Software Engineer',
+    company: 'Tech Mahindra, Mumbai',
+    education: 'B.Tech (Computer Science), IIT BHU',
+    hobbies: ['Classical Music', 'Photography', 'Reading', 'Cricket', 'Cooking'],
+    favoriteFood: 'Banarasi Kachauri & Aloo Sabzi',
+    favoriteSong: 'Tum Hi Ho — Aashiqui 2',
+    quote: '"She is the poetry the universe wrote before I knew how to read."',
+    photo: 'https://images.unsplash.com/photo-1587271636175-90d58cdad458?auto=format&fit=crop&w=500&h=600&q=80',
+    funFact: 'He proposed 3 times before settling on Dashashwamedh Ghat. The first two locations were rejected by the Universe — it kept raining.',
+    socialMedia: {
+      instagram: '@rahul.sharma',
+    },
+  },
+  bride: {
+    name: 'Anjali Devi Singh',
+    shortName: 'Anjali',
+    age: 26,
+    birthDate: 'August 22, 1999',
+    birthPlace: 'Varanasi, Uttar Pradesh',
+    occupation: 'Art Teacher & Illustrator',
+    company: 'St. Mary\'s School, Varanasi',
+    education: 'MFA (Fine Arts), BHU',
+    hobbies: ['Painting', 'Kathak Dance', 'Cooking', 'Gardening', 'Singing'],
+    favoriteFood: 'Paneer Tikka & Lassi',
+    favoriteSong: 'Lag Ja Gale — Lata Mangeshkar',
+    quote: '"I found home in his silence and poetry in his eyes."',
+    photo: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=500&h=600&q=80',
+    funFact: 'She had sketched Rahul in her journal three days after meeting him — on a page titled "Interesting People".',
+    socialMedia: {
+      instagram: '@anjali.creates',
+    },
+  },
+  together: {
+    meetDate: 'March 15, 2019',
+    proposalDate: 'February 14, 2023',
+    weddingDate: 'February 14, 2025',
+    sharedHobbies: ['Ganga Aarti evenings', 'Chai at dawn', 'Old Varanasi walks', 'Bollywood music'],
+    firstDate: 'A walk along the ghats after their library conversation',
+    song: 'Tere Bina — Guru (AR Rahman)',
+    place: 'Dashashwamedh Ghat, Varanasi',
+    howTheyMet: 'At Ganga Aarti — a divine coincidence',
+  },
+};
+
+export default coupleData;

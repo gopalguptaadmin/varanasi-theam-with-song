@@ -1,0 +1,275 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  @include flex-column-center;
+  overflow: hidden;
+  background: $dark;
+}
+
+.curtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(180deg, #0A0A0A 0%, $dark-secondary 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.curtainTop {
+  top: 0;
+  transform-origin: top;
+  background: linear-gradient(180deg, #0A0A0A 0%, $dark 100%);
+}
+
+.curtainBottom {
+  bottom: 0;
+  transform-origin: bottom;
+  background: linear-gradient(0deg, #0A0A0A 0%, $dark 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-8;
+  text-align: center;
+}
+
+// =============================================================
+// MANDALA
+// =============================================================
+.mandalaWrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  @include flex-center;
+  margin-bottom: $spacing-4;
+}
+
+.mandalaOuter,
+.mandalaMiddle,
+.mandalaInner {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.mandalaOuter {
+  width: 200px;
+  height: 200px;
+  border-color: $gold;
+  opacity: 0.5;
+  animation: rotateSlow 12s linear infinite;
+  background:
+    conic-gradient(
+      transparent 0deg,
+      rgba(212, 175, 55, 0.15) 30deg,
+      transparent 60deg,
+      rgba(212, 175, 55, 0.15) 90deg,
+      transparent 120deg,
+      rgba(212, 175, 55, 0.15) 150deg,
+      transparent 180deg,
+      rgba(212, 175, 55, 0.15) 210deg,
+      transparent 240deg,
+      rgba(212, 175, 55, 0.15) 270deg,
+      transparent 300deg,
+      rgba(212, 175, 55, 0.15) 330deg,
+      transparent 360deg
+    );
+
+  // Petal spikes
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px dashed rgba(212, 175, 55, 0.3);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.1) inset;
+  }
+}
+
+.mandalaMiddle {
+  width: 140px;
+  height: 140px;
+  border-color: $gold;
+  opacity: 0.7;
+  animation: rotateSlowReverse 8s linear infinite;
+  background: conic-gradient(
+    transparent 0deg,
+    rgba(212, 175, 55, 0.1) 45deg,
+    transparent 90deg,
+    rgba(212, 175, 55, 0.1) 135deg,
+    transparent 180deg,
+    rgba(212, 175, 55, 0.1) 225deg,
+    transparent 270deg,
+    rgba(212, 175, 55, 0.1) 315deg,
+    transparent 360deg
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+}
+
+.mandalaInner {
+  width: 80px;
+  height: 80px;
+  border-color: $gold;
+  opacity: 0.9;
+  animation: rotateSlow 5s linear infinite;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.omSymbol {
+  position: relative;
+  z-index: 3;
+  font-family: serif;
+  font-size: 3rem;
+  color: $gold;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.4);
+  animation: pulse 2.5s ease-in-out infinite;
+  letter-spacing: 0;
+}
+
+// =============================================================
+// TITLE
+// =============================================================
+.titleGroup {
+  @include flex-column-center;
+  gap: $spacing-2;
+}
+
+.eyebrow {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.8;
+  letter-spacing: 0.4em;
+}
+
+.names {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-4xl;
+  font-weight: 700;
+  color: $cream;
+  line-height: 1.2;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+
+  @include mobile {
+    font-size: $font-2xl;
+  }
+}
+
+.heart {
+  color: $gold;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+.tagline {
+  font-family: $font-serif;
+  font-size: $font-xl;
+  font-style: italic;
+  color: $text-muted;
+  letter-spacing: 0.15em;
+}
+
+// =============================================================
+// PROGRESS
+// =============================================================
+.progressWrapper {
+  @include flex-column-center;
+  gap: $spacing-3;
+  width: 280px;
+}
+
+.progressBar {
+  width: 100%;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: $radius-full;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $gold-dark, $gold, $gold-shimmer);
+  border-radius: $radius-full;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $gold-shimmer;
+    box-shadow: 0 0 10px $gold-shimmer;
+  }
+}
+
+.progressText {
+  @include font-cinzel($font-xs, 400);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+}
+
+// =============================================================
+// ORBITAL DOTS
+// =============================================================
+.orbitalDot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $gold;
+  box-shadow: 0 0 8px $gold;
+  animation: orbit 6s linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  
+  // Each dot orbits at a different radius
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.75}s;
+      width: #{4 + ($i % 3) * 2}px;
+      height: #{4 + ($i % 3) * 2}px;
+      opacity: #{0.3 + ($i % 4) * 0.15};
+    }
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(110px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(110px) rotate(-360deg);
+  }
+}

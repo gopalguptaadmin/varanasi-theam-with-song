@@ -1,0 +1,297 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/animations';
+
+.header {
+  position: relative;
+  min-height: 50vh;
+  @include flex-center;
+  text-align: center;
+  padding: 120px $spacing-8 $spacing-16;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(75, 18, 72, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+    $dark-secondary;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  @include flex-column-center;
+  gap: $spacing-4;
+}
+
+.eyebrow {
+  @include font-cinzel($font-sm, 500);
+  color: $gold;
+  letter-spacing: 0.35em;
+}
+
+.title {
+  @include font-display($font-7xl, 700);
+  @include gold-text-animate;
+  @include tablet { font-size: $font-5xl; }
+  @include mobile { font-size: $font-3xl; }
+}
+
+.subtitle {
+  @include font-serif($font-xl);
+  color: $text-muted;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-8;
+  @include tablet { padding: 0 $spacing-6; }
+  @include mobile { padding: 0 $spacing-4; }
+}
+
+// =============================================================
+// NOTICE
+// =============================================================
+.noticeSection {
+  padding: $spacing-4 $spacing-8 $spacing-8;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-4 $spacing-6;
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid $border-gold;
+  border-radius: $radius-xl;
+  max-width: 800px;
+  margin: 0 auto;
+
+  p {
+    @include font-serif($font-sm);
+    color: $text-muted;
+    line-height: 1.7;
+  }
+}
+
+.noticeIcon {
+  font-size: $font-2xl;
+  flex-shrink: 0;
+}
+
+// =============================================================
+// GRID
+// =============================================================
+.downloadsSection {
+  padding: $spacing-8 $spacing-8 $spacing-12;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-8;
+
+  @include tablet { grid-template-columns: 1fr; }
+}
+
+// =============================================================
+// CARD
+// =============================================================
+.card {
+  position: relative;
+  @include glass(0.4);
+  border-radius: $radius-2xl;
+  padding: $spacing-8;
+  @include flex-column;
+  gap: $spacing-5;
+  border: 1px solid var(--accent-color, $border-gold);
+  overflow: hidden;
+  cursor: default;
+  transition: all $transition-slow;
+
+  &:hover {
+    box-shadow: 0 0 40px rgba(var(--accent-color, 212, 175, 55), 0.15);
+    border-color: var(--accent-color, $gold);
+  }
+
+  // Top accent line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-color, $gold);
+    opacity: 0.5;
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-color, $gold) 0%, transparent 70%);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.iconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-xl;
+  @include flex-center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--accent-color, $border-gold);
+}
+
+.icon {
+  font-size: $font-2xl;
+  color: var(--accent-color, $gold);
+}
+
+.cardBody {
+  @include flex-column;
+  gap: $spacing-2;
+  flex: 1;
+}
+
+.cardTitle {
+  @include font-display($font-2xl, 700);
+  color: $cream;
+}
+
+.cardSubtitle {
+  @include font-cinzel($font-xs, 500);
+  color: $gold;
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+}
+
+.cardDesc {
+  @include font-serif($font-sm);
+  color: $text-muted;
+  line-height: 1.7;
+  margin-top: $spacing-2;
+}
+
+.cardMeta {
+  display: flex;
+  gap: $spacing-2;
+  margin-top: $spacing-2;
+}
+
+.metaBadge {
+  @include font-cinzel($font-xs);
+  padding: $spacing-1 $spacing-3;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid $border-gold;
+  border-radius: $radius-full;
+  color: $gold;
+  opacity: 0.7;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.downloadBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3;
+  padding: $spacing-4 $spacing-6;
+  background: linear-gradient(135deg, var(--accent-color, $gold), rgba(var(--accent-color, 212, 175, 55), 0.7));
+  color: $dark;
+  border-radius: $radius-full;
+  @include font-cinzel($font-sm, 700);
+  letter-spacing: 0.15em;
+  cursor: none;
+  transition: all $transition-base;
+  border: none;
+  outline: none;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+  }
+
+  &.downloading {
+    background: linear-gradient(135deg, #2d8a4e, #1a5c33);
+    color: #fff;
+  }
+
+  svg {
+    font-size: $font-base;
+  }
+}
+
+.checkIcon {
+  animation: scaleIn 0.3s ease-out;
+}
+
+// =============================================================
+// INSTRUCTIONS
+// =============================================================
+.instructionsSection {
+  padding: $spacing-4 $spacing-8 $spacing-16;
+}
+
+.instructionsCard {
+  max-width: 680px;
+  margin: 0 auto;
+  @include glass(0.3);
+  border-radius: $radius-2xl;
+  padding: $spacing-10;
+  border-color: $border-gold;
+  text-align: center;
+
+  @include mobile { padding: $spacing-6; }
+}
+
+.instrTitle {
+  font-family: $font-cinzel-decorative;
+  font-size: $font-2xl;
+  @include gold-text;
+  margin-bottom: $spacing-8;
+}
+
+.steps {
+  @include flex-column;
+  gap: $spacing-4;
+  text-align: left;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-3 $spacing-4;
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: $radius-lg;
+  border: 1px solid $border-gold;
+}
+
+.stepNum {
+  @include font-cinzel($font-2xl, 700);
+  @include gold-text;
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+}
+
+.stepText {
+  @include font-serif($font-base);
+  color: $text-muted;
+}
